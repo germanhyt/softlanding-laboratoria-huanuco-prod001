@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Autoplay, Keyboard, Mousewheel, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
+import type { Swiper as SwiperClass } from "swiper";
 import { AnalyticsEvents } from "@lib/analytics";
 import "swiper/css";
 import "swiper/css/pagination";
@@ -45,8 +46,29 @@ export default function MediosSwiper({
 }: Props) {
   const reducedMotion = usePrefersReducedMotion();
 
+  // carousel_slide_change solo cuando el usuario cambió de slide (swipe, paginación o
+  // teclado). El autoplay no cuenta.
+  const userInteracted = useRef(false);
+  const markUserInteraction = () => {
+    userInteracted.current = true;
+  };
+
+  const handleSlideChange = (swiper: SwiperClass) => {
+    if (!userInteracted.current) return;
+    userInteracted.current = false;
+    const article = articles[swiper.activeIndex];
+    if (!article) return;
+    AnalyticsEvents.trackCarouselSlideChange(swiper.activeIndex, article.title, article.outlet);
+  };
+
   return (
-    <div className={`medios-swiper-container relative ${className ?? ""}`}>
+    <div
+      className={`medios-swiper-container relative ${className ?? ""}`}
+      onKeyDown={markUserInteraction}
+      onPointerDownCapture={(event) => {
+        if ((event.target as HTMLElement).closest(".swiper-pagination")) markUserInteraction();
+      }}
+    >
       <Swiper
         modules={[Pagination, Autoplay, Mousewheel, Keyboard]}
         slidesPerView={1}
@@ -73,6 +95,8 @@ export default function MediosSwiper({
         }
         initialSlide={0}
         pagination={{ clickable: true }}
+        onSliderFirstMove={markUserInteraction}
+        onSlideChange={handleSlideChange}
         className="!px-1 !py-2"
       >
         {articles.map((article) => (
@@ -91,7 +115,7 @@ export default function MediosSwiper({
                   href={article.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => AnalyticsEvents.trackMediaClick(article.title, article.outlet, article.url)}
+                  onClick={() => AnalyticsEvents.trackOutboundClick(article.title, article.url, "medios", "media")}
                   className="mt-8 inline-flex w-fit items-center gap-2 text-[16px] text-black transition-colors hover:text-mth-blue lg:mt-auto lg:mb-[52px]"
                 >
                   <img

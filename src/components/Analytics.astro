@@ -1,16 +1,22 @@
 ---
-import {
-  analyticsConfig,
-  hasGa4,
-  hasGtm,
-} from "@config/analytics.config";
+import { analyticsConfig, hasGtm } from "@config/analytics.config";
+
+/**
+ * Instalación estándar de Google Tag Manager (Huánuco: GTM-MQGG7DSD):
+ * - placement="head": snippet JS al final del <head>.
+ * - placement="body": <noscript><iframe> al inicio del <body>.
+ *
+ * GA4 (G-H6W8G8Z0PQ) se configura dentro del contenedor GTM, no aquí, para no
+ * duplicar el page_view. Los eventos de interacción se envían al dataLayer desde
+ * `src/lib/analytics.ts`.
+ */
 
 interface Props {
   placement: "head" | "body";
 }
 
 const { placement } = Astro.props;
-const { gtmId, ga4Id } = analyticsConfig;
+const { gtmId } = analyticsConfig;
 ---
 
 {
@@ -31,25 +37,6 @@ const { gtmId, ga4Id } = analyticsConfig;
 }
 
 {
-  placement === "head" && hasGa4 && (
-    <>
-      <script
-        async
-        src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`}
-      />
-      <script is:inline define:vars={{ ga4Id }}>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() {
-          dataLayer.push(arguments);
-        }
-        gtag("js", new Date());
-        gtag("config", ga4Id);
-      </script>
-    </>
-  )
-}
-
-{
   placement === "body" && hasGtm && (
     <noscript>
       <iframe
@@ -58,7 +45,7 @@ const { gtmId, ga4Id } = analyticsConfig;
         width="0"
         style="display:none;visibility:hidden"
         title="Google Tag Manager"
-      />
+      ></iframe>
     </noscript>
   )
 }

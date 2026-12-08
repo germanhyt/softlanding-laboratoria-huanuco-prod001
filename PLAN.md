@@ -16,6 +16,6 @@
 
 ## Pendientes
 1. Dominio definitivo → `config/site.config.ts` (`siteUrl`), `public/robots.txt`, `public/llms.txt`.
-2. IDs GTM / GA4 (hoy son los de la campaña L'Oréal) → `config/analytics.config.ts`.
+2. ~~IDs GTM / GA4 heredados de la campaña anterior~~ → Reemplazados por los de Huánuco: GTM-MQGG7DSD y G-H6W8G8Z0PQ en `config/analytics.config.ts`. Ver `ANALYTICS.md`.
 3. Sección de prensa: el Figma trae una tarjeta de ejemplo (Forbes México / "Beauty Intech"); se usan notas reales sobre Laboratoria. Confirmar cuáles mostrar.
 4. Horarios: se usaron los del Figma (martes a jueves 6–8 p. m.) porque el texto del cliente sobre horarios llegó cortado. Confirmar.

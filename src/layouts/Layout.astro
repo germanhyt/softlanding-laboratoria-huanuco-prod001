@@ -103,30 +103,74 @@ const robotsContent = [
         true,
       );
 
+      // section_view: una vez por sección y carga de página.
+      // Se dispara cuando la sección ocupa el 35 % de sí misma o, si es más alta que
+      // la pantalla, cuando cubre el 35 % del viewport (si no, las secciones largas
+      // nunca llegarían al umbral).
       const trackedSections = new Set<string>();
 
-      if (typeof window !== "undefined" && "IntersectionObserver" in window) {
+      if ("IntersectionObserver" in window) {
         const observer = new IntersectionObserver(
           (entries) => {
             entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                const sectionId = entry.target.id;
-                if (sectionId && !trackedSections.has(sectionId)) {
-                  trackedSections.add(sectionId);
-                  const heading = entry.target.querySelector("h1, h2, h3");
-                  const title = heading ? heading.textContent?.trim() : sectionId;
-                  AnalyticsEvents.trackSectionView(sectionId, title);
-                }
-              }
+              if (!entry.isIntersecting) return;
+              const section = entry.target as HTMLElement;
+              const sectionId = section.id;
+              if (!sectionId || trackedSections.has(sectionId)) return;
+
+              const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+              const visible = entry.intersectionRect.height;
+              const enough =
+                entry.intersectionRatio >= 0.35 ||
+                (viewportHeight > 0 && visible >= viewportHeight * 0.35);
+              if (!enough) return;
+
+              trackedSections.add(sectionId);
+              // Se deja de observar en la siguiente tarea: llamar unobserve dentro del
+              // callback puede descartar otras entradas del mismo lote.
+              setTimeout(() => observer.unobserve(section), 0);
+              const heading = section.querySelector("h1, h2, h3");
+              const title = heading?.textContent?.trim() || sectionId;
+              AnalyticsEvents.trackSectionView(sectionId, title);
             });
           },
-          { threshold: 0.35 }
+          { threshold: [0, 0.1, 0.2, 0.35, 0.5, 0.75, 1] },
         );
 
-        document.querySelectorAll("section[id]").forEach((section) => {
+        document.querySelectorAll<HTMLElement>("main section[id]").forEach((section) => {
           observer.observe(section);
         });
       }
+
+      // scroll_depth: 25, 50, 75 y 90 %, una vez cada uno por carga de página.
+      const scrollMilestones = [25, 50, 75, 90];
+      const reachedMilestones = new Set<number>();
+      let scrollTicking = false;
+
+      const checkScrollDepth = () => {
+        scrollTicking = false;
+        const doc = document.documentElement;
+        const scrollable = doc.scrollHeight - window.innerHeight;
+        if (scrollable <= 0) return;
+        const percent = Math.min(100, Math.round((window.scrollY / scrollable) * 100));
+        scrollMilestones.forEach((milestone) => {
+          if (percent >= milestone && !reachedMilestones.has(milestone)) {
+            reachedMilestones.add(milestone);
+            AnalyticsEvents.trackScrollDepth(milestone);
+          }
+        });
+        if (reachedMilestones.size === scrollMilestones.length) {
+          window.removeEventListener("scroll", onScroll);
+        }
+      };
+
+      const onScroll = () => {
+        if (scrollTicking) return;
+        scrollTicking = true;
+        window.requestAnimationFrame(checkScrollDepth);
+      };
+
+      window.addEventListener("scroll", onScroll, { passive: true });
     </script>
   </body>
 </html>

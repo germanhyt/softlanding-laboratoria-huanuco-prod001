@@ -32,7 +32,7 @@ export default function FaqAccordion({ items, className }: Props) {
   const toggleItem = (id: string, question: string, index: number) => {
     const isExpanding = openId !== id;
     setOpenId((prev) => (prev === id ? null : id));
-    AnalyticsEvents.trackFaqToggle(question, isExpanding, index);
+    if (isExpanding) AnalyticsEvents.trackFaqOpen(question, index);
   };
 
   return (

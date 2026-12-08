@@ -5,27 +5,64 @@ declare global {
   }
 }
 
+export type DataLayerEvent = { event: string } & Record<string, unknown>;
+
 /**
- * Universal Analytics event helper for GA4 & GTM dataLayer.
- * Safe to execute in SSR (browser check built-in).
+ * Pushes a custom event to the GTM dataLayer as a plain object.
+ *
+ * Plain objects are only read by GTM (Custom Event triggers). We deliberately do NOT
+ * call gtag("event", ...): if GA4 were also loaded directly with gtag.js, every event
+ * would be counted twice. GA4 receives these events through a GA4 Event tag in GTM.
+ *
+ * Safe in SSR (no-op when there is no window).
  */
-export function trackEvent(eventName: string, params: Record<string, any> = {}) {
+export function pushDataLayerEvent(eventName: string, params: Record<string, unknown> = {}): void {
   if (typeof window === "undefined") return;
 
-  const payload = {
+  const payload: DataLayerEvent = {
     event: eventName,
-    timestamp: new Date().toISOString(),
     ...params,
   };
 
-  // Push to GTM dataLayer
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push(payload);
+}
 
-  // Send to GA4 directly if gtag script is loaded
-  if (typeof window.gtag === "function") {
-    window.gtag("event", eventName, params);
+/**
+ * GA4 truncates event parameters at 100 characters; keep text params within that limit.
+ */
+function truncate(value: string, max = 100): string {
+  const text = value.replace(/\s+/g, " ").trim();
+  return text.length > max ? `${text.slice(0, max - 1)}…` : text;
+}
+
+function domainOf(url: string): string {
+  try {
+    return new URL(url, window.location.origin).hostname;
+  } catch {
+    return "";
   }
+}
+
+/**
+ * CTA "Postular" locations reported to analytics.
+ * hero = banner principal, nav = barra superior (desktop y menú móvil),
+ * seccion = botón dentro de una sección (beca / "¿Cómo participar?"), footer = pie.
+ */
+export type CtaLocation = "hero" | "nav" | "seccion" | "footer";
+
+const CTA_LOCATION_MAP: Record<string, CtaLocation> = {
+  hero: "hero",
+  header: "nav",
+  nav: "nav",
+  mobile_nav: "nav",
+  beca_section: "seccion",
+  seccion: "seccion",
+  footer: "footer",
+};
+
+export function normalizeCtaLocation(location: string): CtaLocation | string {
+  return CTA_LOCATION_MAP[location] ?? location;
 }
 
 /**
@@ -103,102 +140,93 @@ export function getOutboundUrlWithUtms(targetUrl: string): string {
 }
 
 /**
- * Pre-configured type-safe event trackers for the Mujeres Tech Huánuco landing page.
+ * Pre-configured event trackers for the Mujeres Tech Huánuco landing page.
+ * Event names are snake_case and are consumed by GTM Custom Event triggers.
  */
 export const AnalyticsEvents = {
   /**
-   * Primary Conversion: User clicks any "Postular" / "Quiero postular" CTA button.
+   * Primary conversion: click on any "Postular" CTA.
+   * link_url includes the campaign UTMs forwarded to the apply form.
    */
   trackCtaClick: (location: string, label: string, destinationUrl: string) => {
-    trackEvent("cta_click", {
-      event_category: "Conversion",
-      cta_location: location,
-      cta_label: label,
-      destination_url: destinationUrl,
-    });
-    trackEvent("select_content", {
-      content_type: "cta_button",
-      item_id: `cta_${location}`,
-      location,
+    pushDataLayerEvent("cta_postular_click", {
+      cta_location: normalizeCtaLocation(location),
+      link_text: truncate(label),
+      link_url: getOutboundUrlWithUtms(destinationUrl),
     });
   },
 
   /**
-   * Internal Header & Mobile Navigation link clicks.
+   * Internal navigation (header desktop, mobile menu, footer logo).
    */
   trackNavClick: (
     linkName: string,
     destinationUrl: string,
     navLocation: "header_desktop" | "mobile_nav" | "footer",
   ) => {
-    trackEvent("navigation_click", {
-      event_category: "Navigation",
-      link_name: linkName,
-      destination_url: destinationUrl,
+    pushDataLayerEvent("nav_click", {
       nav_location: navLocation,
+      link_text: truncate(linkName),
+      target_section: destinationUrl.startsWith("#") ? destinationUrl.slice(1) : destinationUrl,
     });
   },
 
   /**
-   * Outbound link clicks (Laboratoria main site, press articles, etc.).
+   * Outbound links: Laboratoria ("Conócenos") and press articles.
    */
   trackOutboundClick: (
     linkTitle: string,
     destinationUrl: string,
     location: string,
+    linkType: "partner" | "media" = "partner",
   ) => {
-    trackEvent("outbound_link_click", {
-      event_category: "Outbound",
-      link_title: linkTitle,
-      destination_url: destinationUrl,
-      location,
+    pushDataLayerEvent("outbound_click", {
+      link_text: truncate(linkTitle),
+      link_url: destinationUrl,
+      link_domain: domainOf(destinationUrl),
+      outbound_location: location,
+      link_type: linkType,
     });
   },
 
   /**
-   * FAQ Accordion interaction (Expanding or collapsing a question).
+   * FAQ accordion: only when a question is opened.
    */
-  trackFaqToggle: (question: string, isExpanding: boolean, index: number) => {
-    trackEvent("faq_toggle", {
-      event_category: "Engagement",
-      question_title: question,
-      action: isExpanding ? "expand" : "collapse",
+  trackFaqOpen: (question: string, index: number) => {
+    pushDataLayerEvent("faq_open", {
+      question_text: truncate(question),
       question_index: index + 1,
     });
   },
 
   /**
-   * Etapas del Programa Accordion interaction.
-   */
-  trackStageToggle: (stageTitle: string, isExpanding: boolean, index: number) => {
-    trackEvent("program_stage_toggle", {
-      event_category: "Engagement",
-      stage_title: stageTitle,
-      action: isExpanding ? "expand" : "collapse",
-      stage_index: index + 1,
-    });
-  },
-
-  /**
-   * Press / Media article link clicks.
-   */
-  trackMediaClick: (title: string, source: string, url: string) => {
-    trackEvent("media_card_click", {
-      event_category: "Media",
-      article_title: title,
-      article_source: source,
-      article_url: url,
-    });
-  },
-
-  /**
-   * Section scroll / impression view.
+   * Section enters the viewport (once per section per page load).
    */
   trackSectionView: (sectionId: string, sectionTitle?: string) => {
-    trackEvent("section_view", {
-      event_category: "Scroll",
+    pushDataLayerEvent("section_view", {
       section_id: sectionId,
-      section_title: sectionTitle || sectionId,
+      section_name: truncate(sectionTitle || sectionId),
+    });
+  },
+
+  /**
+   * Scroll depth milestones (25, 50, 75, 90 %), once each per page load.
+   */
+  trackScrollDepth: (percent: number) => {
+    pushDataLayerEvent("scroll_depth", {
+      percent_scrolled: percent,
+    });
+  },
+
+  /**
+   * Press carousel: user moved to another slide (swipe, pagination or keyboard).
+   */
+  trackCarouselSlideChange: (index: number, articleTitle: string, outlet: string) => {
+    pushDataLayerEvent("carousel_slide_change", {
+      carousel_name: "medios",
+      slide_index: index + 1,
+      article_title: truncate(articleTitle),
+      article_source: truncate(outlet),
     });
   },
 };

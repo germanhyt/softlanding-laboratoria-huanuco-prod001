@@ -6,7 +6,7 @@ import { logos } from "@content/content";
 <!-- Figma 2375:6318 — footer amarillo #FFE521, logo Laboratoria negro y "Conócenos" -->
 <footer class="w-full bg-brand-yellow">
   <div class="wrap flex items-center justify-between gap-4 py-7 lg:py-[38px] lg:pr-[21px]">
-    <a href="#inicio" class="inline-flex shrink-0 items-center transition-opacity hover:opacity-80" aria-label="Ir al inicio">
+    <a href="#inicio" class="inline-flex shrink-0 items-center transition-opacity hover:opacity-80" aria-label="Ir al inicio" data-analytics-nav="Laboratoria">
       <img src={logos.laboBlack.src} alt={logos.laboBlack.alt} class="h-[22px] w-auto sm:h-[26px] lg:h-[32px]" width={logos.laboBlack.width} height={logos.laboBlack.height} loading="lazy" />
     </a>
     <a href={siteConfig.conocenosUrl} target="_blank" rel="noopener noreferrer" class="text-[15px] font-semibold text-black transition-opacity hover:opacity-70 lg:text-[16px]" data-analytics-outbound="Conócenos">
@@ -21,6 +21,12 @@ import { logos } from "@content/content";
   document.querySelectorAll("[data-analytics-outbound]").forEach((el) => {
     el.addEventListener("click", () => {
       AnalyticsEvents.trackOutboundClick(el.getAttribute("data-analytics-outbound") || "", el.getAttribute("href") || "", "footer");
+    });
+  });
+
+  document.querySelectorAll("footer [data-analytics-nav]").forEach((el) => {
+    el.addEventListener("click", () => {
+      AnalyticsEvents.trackNavClick(el.getAttribute("data-analytics-nav") || "", el.getAttribute("href") || "", "footer");
     });
   });
 </script>
