@@ -24,13 +24,41 @@ import MotionScope from "@components/islands/MotionScope";
       }
     </MotionScope>
   </div>
-  <img
-    src={requisitos.arrows.src}
-    alt=""
-    aria-hidden="true"
-    width={requisitos.arrows.width}
-    height={requisitos.arrows.height}
-    class="pointer-events-none absolute bottom-0 left-[-56px] h-[60px] w-auto max-w-none lg:h-[120px]"
-    loading="lazy"
-  />
+  <!-- Franja de flechas múltiples con desplazamiento continuo hacia la derecha (marquee, como en la versión L'Oréal) -->
+  <div class="absolute inset-x-0 bottom-0 w-full overflow-hidden leading-none select-none" aria-hidden="true">
+    <div class="animate-marquee-right flex w-max">
+      <img
+        src={requisitos.arrows.src}
+        alt=""
+        width={requisitos.arrows.width}
+        height={requisitos.arrows.height}
+        class="block h-[60px] w-auto max-w-none shrink-0 m-0 p-0 lg:h-[120px]"
+        loading="lazy"
+      />
+      <img
+        src={requisitos.arrows.src}
+        alt=""
+        width={requisitos.arrows.width}
+        height={requisitos.arrows.height}
+        class="block h-[60px] w-auto max-w-none shrink-0 m-0 p-0 lg:h-[120px]"
+        loading="lazy"
+      />
+      <img
+        src={requisitos.arrows.src}
+        alt=""
+        width={requisitos.arrows.width}
+        height={requisitos.arrows.height}
+        class="block h-[60px] w-auto max-w-none shrink-0 m-0 p-0 lg:h-[120px]"
+        loading="lazy"
+      />
+      <img
+        src={requisitos.arrows.src}
+        alt=""
+        width={requisitos.arrows.width}
+        height={requisitos.arrows.height}
+        class="block h-[60px] w-auto max-w-none shrink-0 m-0 p-0 lg:h-[120px]"
+        loading="lazy"
+      />
+    </div>
+  </div>
 </section>

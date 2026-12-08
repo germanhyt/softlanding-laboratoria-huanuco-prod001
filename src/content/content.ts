@@ -23,6 +23,7 @@ export const hero = {
   id: "inicio",
   pill: "100% becado",
   headlineBold: "¡Tu talento tiene mucho por descubrir!",
+  headlineRegular: " ¡Impúlsalo con Mujeres Tech Huánuco!",
   subcopy:
     "La Cámara de Comercio e Industrias de Huánuco y Laboratoria te invitan a nuestro programa Mujeres Tech Huánuco de 6 semanas para fortalecer tu confianza, descubrir oportunidades y aprender a usar inteligencia artificial. ¡No necesitas experiencia previa!",
   cta: { label: "Postular", href: siteConfig.postularUrl },
@@ -32,11 +33,11 @@ export const hero = {
   },
   /** Franja de aliados (orden del Figma). */
   partners: [
-    { src: "/assets/logos/ministerio-produccion.webp", alt: "Perú — Ministerio de la Producción", width: 213, height: 45, className: "rounded-[7.6px]" },
-    { src: "/assets/logos/proinnovate.webp", alt: "ProInnóvate", width: 136, height: 39 },
-    { src: "/assets/logos/huanuco-innova.webp", alt: "Huánuco Innova", width: 132, height: 49 },
-    { src: "/assets/logos/camara-comercio-huanuco.webp", alt: "Cámara de Comercio e Industrias de Huánuco", width: 72, height: 58 },
-    { src: "/assets/logos/laboratoria-blanco-aliados.svg", alt: "Laboratoria", width: 245, height: 30 },
+    { src: "/assets/logos/ministerio-produccion.webp", alt: "Perú — Ministerio de la Producción", width: 213, height: 45, displayHeight: 45, className: "rounded-[7.6px]" },
+    { src: "/assets/logos/proinnovate.webp", alt: "ProInnóvate", width: 136, height: 39, displayHeight: 39 },
+    { src: "/assets/logos/huanuco-innova.webp", alt: "Huánuco Innova", width: 132, height: 49, displayHeight: 49 },
+    { src: "/assets/logos/camara-comercio-huanuco.webp", alt: "Cámara de Comercio e Industrias de Huánuco", width: 520, height: 419, displayHeight: 58, noShrink: true },
+    { src: "/assets/logos/laboratoria-blanco-aliados.svg", alt: "Laboratoria", width: 245, height: 30, displayHeight: 30 },
   ],
 } as const;
 
