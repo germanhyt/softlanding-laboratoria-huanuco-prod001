@@ -1,0 +1,28 @@
+---
+import { proposito } from "@content/content";
+import MotionReveal from "@components/islands/MotionReveal";
+---
+
+<!-- Figma 2375:6387 — tarjeta blanca 1360×414, foto izquierda con franja diagonal, texto derecha con chevrons -->
+<section id={proposito.id} class="scroll-mt-24 bg-white pt-12 lg:pt-[87px]" aria-labelledby="mercado-heading">
+  <div class="wrap">
+    <MotionReveal client:visible variant="up">
+      <div class="relative grid overflow-hidden rounded-[20px] bg-white shadow-[0px_4px_4px_0px_rgba(0,0,0,0.25)] lg:h-[414px] lg:grid-cols-[678px_minmax(0,1fr)]">
+        <picture class="relative block h-[260px] overflow-hidden sm:h-[340px] lg:h-[414px]">
+          <source media="(min-width: 1024px)" srcset={proposito.image.src} width="678" height="414" />
+          <img src={proposito.imageMobile.src} alt={proposito.image.alt} class="absolute inset-0 h-full w-full object-cover object-[center_35%] lg:object-left" width="1254" height="1254" loading="lazy" />
+        </picture>
+        <img src="/assets/decoradores/franja-diagonal.svg" alt="" aria-hidden="true" class="pointer-events-none absolute left-[469px] top-0 hidden h-[464px] w-[291px] lg:block" width="291" height="464" />
+
+        <div class="relative px-6 pb-9 pt-8 sm:px-10 lg:pl-[140px] lg:pr-10 lg:pt-[65px]">
+          <span class="absolute left-[88px] top-[78px] hidden flex-col lg:flex" aria-hidden="true">
+            <img src="/assets/decoradores/chevron-superior.svg" alt="" width="33" height="23" class="h-[22.7px] w-[32.8px]" />
+            <img src="/assets/decoradores/chevron-inferior.svg" alt="" width="33" height="23" class="h-[23px] w-[32.8px]" />
+          </span>
+          <h2 id="mercado-heading" class="max-w-[473px] text-[26px] font-semibold leading-[1.17] sm:text-[32px] lg:text-[38px]">{proposito.headline}</h2>
+          <p class="mt-5 max-w-[459px] text-[15px] leading-[1.32] lg:mt-[46px] lg:text-[16px]">{proposito.body}</p>
+        </div>
+      </div>
+    </MotionReveal>
+  </div>
+</section>

@@ -1,0 +1,132 @@
+---
+import {
+  analyticsConfig,
+  hasGoogleSiteVerification,
+} from "@config/analytics.config";
+import { seoConfig } from "@config/seoConfig";
+import { siteConfig } from "@config/site.config";
+import { buildStructuredData } from "@config/structuredData";
+import Analytics from "@components/Analytics.astro";
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = seoConfig.title, description = seoConfig.description } =
+  Astro.props;
+const canonical = new URL(Astro.url.pathname, siteConfig.siteUrl).toString();
+const ogImageUrl = new URL(seoConfig.openGraph.imagePath, siteConfig.siteUrl).toString();
+const structuredData = buildStructuredData(canonical);
+const robotsContent = [
+  seoConfig.robots.index ? "index" : "noindex",
+  seoConfig.robots.follow ? "follow" : "nofollow",
+].join(", ");
+---
+
+<!doctype html>
+<html lang={siteConfig.lang}>
+  <head>
+    <script is:inline>document.documentElement.classList.add("js");</script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={seoConfig.keywords.join(", ")} />
+    <meta name="author" content={seoConfig.author} />
+    <meta name="robots" content={robotsContent} />
+    <meta name="googlebot" content={robotsContent} />
+    <meta name="theme-color" content={seoConfig.themeColor} />
+    {
+      hasGoogleSiteVerification && (
+        <meta
+          name="google-site-verification"
+          content={analyticsConfig.googleSiteVerification}
+        />
+      )
+    }
+    <meta name="geo.region" content={siteConfig.program.geoRegion} />
+    <meta name="geo.placename" content={siteConfig.program.city} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs" />
+
+    {
+      seoConfig.hreflang.map(({ lang, href }) => (
+        <link rel="alternate" hreflang={lang} href={href} />
+      ))
+    }
+
+    <meta property="og:title" content={seoConfig.openGraph.title} />
+    <meta property="og:description" content={seoConfig.openGraph.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content={seoConfig.openGraph.type} />
+    <meta property="og:locale" content={seoConfig.openGraph.locale} />
+    <meta property="og:site_name" content={seoConfig.openGraph.siteName} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content={String(seoConfig.openGraph.imageWidth)} />
+    <meta property="og:image:height" content={String(seoConfig.openGraph.imageHeight)} />
+    <meta property="og:image:alt" content={seoConfig.openGraph.imageAlt} />
+
+    <meta name="twitter:card" content={seoConfig.twitter.card} />
+    <meta name="twitter:title" content={seoConfig.twitter.title} />
+    <meta name="twitter:description" content={seoConfig.twitter.description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={seoConfig.openGraph.imageAlt} />
+
+    <meta name="geo.country" content={siteConfig.program.countryCode} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <Analytics placement="head" />
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <Analytics placement="body" />
+    <slot />
+
+    <script>
+      import { AnalyticsEvents, getOutboundUrlWithUtms, isApplyLink, persistUtms } from "@lib/analytics";
+
+      persistUtms();
+
+      document.addEventListener(
+        "click",
+        (event) => {
+          const target = event.target;
+          if (!(target instanceof Element)) return;
+          const link = target.closest("a");
+          if (!(link instanceof HTMLAnchorElement) || !isApplyLink(link.href)) return;
+          link.href = getOutboundUrlWithUtms(link.href);
+        },
+        true,
+      );
+
+      const trackedSections = new Set<string>();
+
+      if (typeof window !== "undefined" && "IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const sectionId = entry.target.id;
+                if (sectionId && !trackedSections.has(sectionId)) {
+                  trackedSections.add(sectionId);
+                  const heading = entry.target.querySelector("h1, h2, h3");
+                  const title = heading ? heading.textContent?.trim() : sectionId;
+                  AnalyticsEvents.trackSectionView(sectionId, title);
+                }
+              }
+            });
+          },
+          { threshold: 0.35 }
+        );
+
+        document.querySelectorAll("section[id]").forEach((section) => {
+          observer.observe(section);
+        });
+      }
+    </script>
+  </body>
+</html>

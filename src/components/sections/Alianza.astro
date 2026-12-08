@@ -1,0 +1,29 @@
+---
+import { alianza } from "@content/content";
+import MotionReveal from "@components/islands/MotionReveal";
+---
+
+<!-- Figma 2375:6337 / 6335 / 6338 / 6334 — alianza Mujeres Tech Huánuco × Laboratoria -->
+<section id={alianza.id} class="scroll-mt-24 bg-white pb-16 pt-16 lg:pb-[90px] lg:pt-[111px]" aria-labelledby="alianza-heading">
+  <div class="wrap grid gap-10 lg:grid-cols-[minmax(0,560px)_minmax(0,696px)] lg:justify-between lg:gap-12">
+    <MotionReveal client:visible variant="up">
+      <p class="text-[18px] font-semibold text-mth-teal lg:text-[22px]">{alianza.eyebrow}</p>
+      <h2 id="alianza-heading" class="h2-mth mt-[11px] max-w-[543px]">{alianza.headline}</h2>
+      <div class="mt-8 flex max-w-[560px] flex-col gap-[21px] border-l-[3px] border-mth-teal pl-[23px] text-[16px] leading-[1.17] lg:mt-[36px] lg:text-[18px]">
+        {
+          alianza.paragraphs.map((p) => (
+            <p>
+              <strong class="font-bold">{p.bold}</strong>
+              {p.text}
+            </p>
+          ))
+        }
+      </div>
+    </MotionReveal>
+    <MotionReveal client:visible variant="up" delay={0.1}>
+      <div class="relative h-[260px] overflow-hidden rounded-[20px] sm:h-[380px] lg:h-[457px]">
+        <img src={alianza.image.src} alt={alianza.image.alt} class="absolute inset-0 h-full w-full object-cover" width="1392" height="914" loading="lazy" />
+      </div>
+    </MotionReveal>
+  </div>
+</section>

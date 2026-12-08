@@ -1,0 +1,36 @@
+---
+import { conecta } from "@content/content";
+import MotionReveal from "@components/islands/MotionReveal";
+import MotionScope from "@components/islands/MotionScope";
+---
+
+<!-- Figma 2375:6231 — degradado #0E90CC→#0DC7BE, 2 tarjetas 555×510 y nota #3C3C3C -->
+<section id={conecta.id} class="scroll-mt-24 bg-gradient-to-b from-mth-blue to-mth-teal pb-12 pt-12 text-white lg:pb-[48px] lg:pt-[35px]" aria-labelledby="conecta-heading">
+  <div class="wrap">
+    <MotionReveal client:visible variant="up">
+      <h2 id="conecta-heading" class="h2-mth mx-auto max-w-[866px] text-center">{conecta.headline}</h2>
+      <p class="mx-auto mt-[18px] max-w-[668px] text-center text-[15px] leading-[1.17] lg:text-[16px]">{conecta.body}</p>
+    </MotionReveal>
+
+    <MotionScope client:visible variant="up" staggerDelay={0.1} className="mx-auto mt-10 grid max-w-[1131px] gap-[21px] md:grid-cols-2 lg:mt-[45px]">
+      {
+        conecta.cards.map((card) => (
+          <article data-motion-item class="flex flex-col overflow-hidden rounded-[17px] bg-white text-black lg:h-[510px]">
+            <div class="px-5 pt-[26px] sm:px-[35px]">
+              <p class="inline-flex min-h-[36px] items-center justify-center rounded-[20px] bg-brand-yellow px-[10px] py-[6px] text-center text-[13px] font-semibold leading-[1.17] lg:text-[14px]">
+                {card.pill}
+              </p>
+              <h3 class="mt-[21px] max-w-[400px] text-[17px] font-semibold leading-[1.17] lg:text-[18px]">{card.title}</h3>
+              <p class="mt-[10px] max-w-[471px] text-[15px] leading-[1.17] lg:text-[16px]">{card.body}</p>
+            </div>
+            <img src={card.image.src} alt={card.image.alt} width={card.image.width} height={card.image.height} class="mt-6 block h-auto w-full lg:mt-auto" loading="lazy" />
+          </article>
+        ))
+      }
+    </MotionScope>
+
+    <p class="mx-auto mt-[38px] w-fit max-w-full rounded-[20px] bg-mth-graphite p-[10px] text-center text-[13px] font-semibold leading-[1.17] lg:text-[14px]">
+      {conecta.note}
+    </p>
+  </div>
+</section>

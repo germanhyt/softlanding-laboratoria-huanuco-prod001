@@ -1,0 +1,76 @@
+---
+import { experiencia } from "@content/content";
+import MotionReveal from "@components/islands/MotionReveal";
+import MotionScope from "@components/islands/MotionScope";
+---
+
+<!-- Figma 2375:5962 — fondo #0E90CC, etapas 1–3 con línea de tiempo punteada y tarjeta de acompañamiento #3C3C3C -->
+<section id={experiencia.id} class="scroll-mt-24 bg-mth-blue pb-12 pt-14 text-white lg:pb-[53px] lg:pt-[118px]" aria-labelledby="experiencia-heading">
+  <div class="wrap">
+    <MotionReveal client:visible variant="up">
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:gap-0">
+        <h2 id="experiencia-heading" class="h2-mth max-w-[679px] lg:w-[679px] lg:shrink-0">{experiencia.headline}</h2>
+        <p class="max-w-[489px] border-l-[3px] border-mth-teal pl-5 text-[16px] leading-[1.17] lg:ml-[24px] lg:border-l-[3px] lg:py-[12px] lg:pl-[42px] lg:text-[18px]">
+          {experiencia.intro}
+        </p>
+      </div>
+    </MotionReveal>
+
+    <MotionScope client:visible variant="up" staggerDelay={0.12} className="mt-12 lg:mt-[74px]">
+      <ol class="etapas">
+        {
+          experiencia.etapas.map((etapa) => (
+            <li data-motion-item class="etapa grid lg:grid-cols-[557px_39px_minmax(0,735px)]">
+              <p class="etapa__label text-[30px] font-semibold leading-[0.89] lg:self-center lg:text-right lg:text-[42px]">{etapa.label}</p>
+              <span class="etapa__rail relative hidden lg:ml-[23px] lg:block" aria-hidden="true">
+                <span class="etapa__dot" />
+              </span>
+              <div class="py-4 lg:ml-[53px] lg:max-w-[682px] lg:py-[28px]">
+                <div class="rounded-[20px] bg-white px-[21px] py-[28px] text-black">
+                  <h3 class="inline-flex max-w-full items-center justify-center rounded-[20px] border border-white bg-brand-yellow px-[13px] py-[9px] text-[19px] font-semibold leading-[1.17] lg:text-[24px]">
+                    {etapa.title}
+                  </h3>
+                  <p class="mt-[21px] max-w-[573px] text-[15px] leading-[1.17] lg:text-[16px]">{etapa.body}</p>
+                </div>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </MotionScope>
+
+    <MotionReveal client:visible variant="up">
+      <div class="mx-auto mt-10 flex max-w-[1100px] flex-col items-center gap-[25px] rounded-[20px] bg-mth-graphite px-[22px] py-[40px] text-center shadow-[0px_4px_2px_rgba(0,0,0,0.25)] lg:mt-[28px]">
+        <h3 class="text-[22px] font-semibold leading-[1.17] lg:text-[26px]">{experiencia.acompanamiento.title}</h3>
+        <p class="max-w-[1056px] text-[16px] leading-[1.17] lg:text-[18px]">{experiencia.acompanamiento.body}</p>
+      </div>
+    </MotionReveal>
+  </div>
+</section>
+
+<style>
+  .etapa__rail::before {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 0;
+    bottom: 0;
+    border-left: 2px dashed rgb(255 255 255 / 0.9);
+  }
+  .etapa:first-child .etapa__rail::before {
+    top: 50%;
+  }
+  .etapa:last-child .etapa__rail::before {
+    bottom: 50%;
+  }
+  .etapa__dot {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 16px;
+    height: 16px;
+    margin-top: -8px;
+    border-radius: 9999px;
+    background: #fff;
+  }
+</style>

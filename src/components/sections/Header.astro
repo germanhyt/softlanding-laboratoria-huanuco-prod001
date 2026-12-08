@@ -1,0 +1,73 @@
+---
+import { siteConfig } from "@config/site.config";
+import { logos, navLinks } from "@content/content";
+import MobileNav from "@components/islands/MobileNav";
+import PostularCta from "@components/islands/PostularCta";
+---
+
+<!-- Figma 2375:6423 — barra 92 px translúcida oscura, logo blanco, links 16 px semibold, CTA amarillo -->
+<header id="site-header" class="fixed inset-x-0 top-0 z-50" data-header>
+  <div class="wrap relative z-10 flex h-16 items-center justify-between gap-6 lg:h-[92px]">
+    <a href="#inicio" class="inline-flex shrink-0 items-center" aria-label="Laboratoria — inicio">
+      <img src={logos.laboWhite.src} alt="" aria-hidden="true" class="header-logo-white h-[22px] w-auto lg:h-[26px] xl:h-[31px]" width={logos.laboWhite.width} height={logos.laboWhite.height} />
+      <img src={logos.laboBlack.src} alt={logos.laboBlack.alt} class="header-logo-black h-[22px] w-auto" width={logos.laboBlack.width} height={logos.laboBlack.height} />
+    </a>
+
+    <div class="hidden items-center gap-6 lg:flex xl:gap-[34px]">
+      <nav class="flex items-center gap-5 xl:gap-[45px]" aria-label="Principal">
+        {
+          navLinks.map((link) => (
+            <a href={link.href} class="whitespace-nowrap text-[14px] font-semibold text-white transition hover:text-white/75 xl:text-[16px]" data-analytics-nav={link.label}>
+              {link.label}
+            </a>
+          ))
+        }
+      </nav>
+      <PostularCta client:visible location="header" />
+    </div>
+
+    <MobileNav client:load links={[...navLinks]} conocenosUrl={siteConfig.conocenosUrl} postularUrl={siteConfig.postularUrl} />
+  </div>
+</header>
+
+<style>
+  #site-header {
+    background: linear-gradient(90deg, rgb(34 34 34 / 0.7) 0%, rgb(62 62 62 / 0.62) 50%, rgb(109 109 109 / 0.49) 100%);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    transition: background-color 320ms ease;
+  }
+  #site-header.is-scrolled {
+    background: rgb(28 28 28 / 0.88);
+  }
+  #site-header .header-logo-black {
+    display: none;
+  }
+  #site-header.is-solid {
+    background: #ffffff;
+    backdrop-filter: none;
+  }
+  #site-header.is-solid .header-logo-white {
+    display: none;
+  }
+  #site-header.is-solid .header-logo-black {
+    display: block;
+  }
+</style>
+
+<script>
+  import { AnalyticsEvents } from "@lib/analytics";
+
+  const header = document.getElementById("site-header");
+  if (header) {
+    const update = () => header.classList.toggle("is-scrolled", window.scrollY > 16);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+
+    header.querySelectorAll("[data-analytics-nav]").forEach((el) => {
+      el.addEventListener("click", () => {
+        AnalyticsEvents.trackNavClick(el.getAttribute("data-analytics-nav") || "", el.getAttribute("href") || "", "header_desktop");
+      });
+    });
+  }
+</script>

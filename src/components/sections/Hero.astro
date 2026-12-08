@@ -1,0 +1,65 @@
+---
+import { hero } from "@content/content";
+import MotionReveal from "@components/islands/MotionReveal";
+import PostularCta from "@components/islands/PostularCta";
+---
+
+<!-- Figma 2375:6043 — hero 751 px, pill "100% becado", H1 38 px, CTA y franja de aliados rgba(13,165,198,.2) -->
+<section id={hero.id} class="relative isolate overflow-hidden bg-black text-white" aria-labelledby="hero-heading">
+  <img
+    src={hero.image.src}
+    alt={hero.image.alt}
+    class="absolute inset-0 -z-10 h-full w-full object-cover object-[72%_center] lg:object-center"
+    width="2074"
+    height="1082"
+    fetchpriority="high"
+    decoding="async"
+  />
+  <div class="hero-gradient absolute inset-0 -z-10" aria-hidden="true"></div>
+  <div class="absolute inset-0 -z-10 bg-black/40 lg:hidden" aria-hidden="true"></div>
+
+  <div class="flex min-h-[640px] flex-col sm:min-h-[680px] lg:h-[751px] lg:min-h-0">
+    <div class="wrap flex flex-1 flex-col items-start pb-10 pt-[104px] lg:pb-0 lg:pt-[135px]">
+      <MotionReveal client:load trigger="mount" variant="up">
+        <span class="inline-flex items-center justify-center rounded-[20px] border-2 border-white p-[10px] text-[15px] font-semibold leading-none lg:text-[16px]">
+          {hero.pill}
+        </span>
+        <h1 id="hero-heading" class="mt-[18px] max-w-[538px] text-[30px] font-semibold leading-[1.17] sm:text-[34px] lg:text-[38px]">
+          {hero.headlineBold}
+        </h1>
+        <p class="mt-[18px] max-w-[597px] text-[15px] font-medium leading-[1.19] lg:text-[16px]">{hero.subcopy}</p>
+      </MotionReveal>
+      <div class="mt-[31px]">
+        <PostularCta client:load location="hero" label={hero.cta.label} href={hero.cta.href} />
+      </div>
+    </div>
+
+    <div class="bg-[rgba(13,165,198,0.2)] backdrop-blur-[2px] lg:h-[88px]">
+      <ul class="wrap flex h-full flex-wrap items-center justify-center gap-x-6 gap-y-4 py-5 lg:flex-nowrap lg:gap-x-[26px] lg:py-0" aria-label="Aliados del programa">
+        {
+          hero.partners.map((logo) => (
+            <li class="flex items-center">
+              <img
+                src={logo.src}
+                alt={logo.alt}
+                width={logo.width}
+                height={logo.height}
+                class={`w-auto object-contain ${"className" in logo ? logo.className : ""}`}
+                style={`height: clamp(${Math.round(logo.height * 0.62)}px, 4vw, ${logo.height}px)`}
+                loading="eager"
+              />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-gradient {
+    background-image:
+      linear-gradient(141.08deg, rgba(102, 102, 102, 0.04) 44.243%, rgba(75, 75, 75, 0.242) 57.358%, rgba(22, 22, 22, 0.639) 75.958%, rgba(0, 0, 0, 0.8) 86.122%, rgba(0, 0, 0, 0.8) 92.024%),
+      linear-gradient(90deg, rgba(0, 0, 0, 0.3) 3.4028%, rgba(2, 2, 2, 0.3) 10.592%, rgba(8, 8, 8, 0.3) 25.745%, rgba(22, 22, 22, 0.3) 40.898%, rgba(102, 102, 102, 0.015) 81.736%);
+  }
+</style>

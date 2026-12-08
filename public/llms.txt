@@ -1,0 +1,32 @@
+# Mujeres Tech Huánuco — Laboratoria + Cámara de Comercio e Industrias de Huánuco
+
+> Programa 100% becado para mujeres de 18 a 40 años que viven en la región Huánuco (Perú). Impulsado por la Cámara de Comercio e Industrias de Huánuco junto con Laboratoria, en el marco del proyecto DER 2.0. Formación virtual con sesiones en vivo por Zoom y ceremonia de cierre presencial en Huánuco. No se necesita experiencia previa en tecnología ni IA.
+
+<!-- TODO(dominio): reemplazar https://dominio-pendiente.example por el dominio definitivo -->
+Sitio: https://dominio-pendiente.example/
+Postulación: https://platform.laboratoria.la/apply/b2b-huanuco-ene-2027
+Laboratoria: https://laboratoria.la
+
+## Datos clave
+- Beca: 100% para las participantes seleccionadas.
+- Público: mujeres de 18 a 40 años que residan en la región Huánuco, Perú.
+- Cupos: entre 50 y 80 mujeres.
+- Duración: 6 semanas de formación virtual.
+- Formación: 36 horas de sesiones virtuales en vivo + 4 horas adicionales de mentorías grupales = 40 horas en total, con ceremonia de cierre presencial en Huánuco.
+- Horarios: 3 sesiones semanales, martes, miércoles y jueves, de 6:00 p. m. a 8:00 p. m. (2 horas por sesión, 6 horas semanales), por Zoom.
+- Convocatoria: del 8 de diciembre de 2026 al 5 de enero de 2027. Inicio: 19 de enero de 2027. Fin: 25 de febrero de 2027.
+- Requisitos: ser mujer de 18 a 40 años, residir en la región Huánuco, contar con computadora e internet y tener disponibilidad para las sesiones en vivo.
+
+## Qué se aprende
+- Etapa 1 — Autoconfianza y sentido de agencia.
+- Etapa 2 — Claridad profesional.
+- Etapa 3 — Habilidades digitales e inteligencia artificial (ChatGPT, Claude) aplicadas a tareas cotidianas, proyectos y emprendimientos.
+- Acompañamiento de facilitadoras, coaches y profesionales de la industria tecnológica; comunidad de egresadas.
+
+## Cómo postular
+1. Completa tu postulación en el formulario de Laboratoria.
+2. El equipo evalúa tu perfil según los requisitos y criterios de priorización.
+3. Recibes el resultado por correo electrónico.
+
+## Sobre Laboratoria
+Organización de América Latina en empleabilidad y empoderamiento económico de mujeres. Desde 2014 ha acompañado a más de 10,000 mujeres en 11 países y conectado talento con más de 1,500 empresas; 95% de satisfacción con sus programas.

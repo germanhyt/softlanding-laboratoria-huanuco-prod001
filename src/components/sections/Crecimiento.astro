@@ -1,0 +1,34 @@
+---
+import { crecimiento } from "@content/content";
+import MotionReveal from "@components/islands/MotionReveal";
+import MotionScope from "@components/islands/MotionScope";
+---
+
+<!-- Figma 2375:6135 — título + regla turquesa + texto; 4 tarjetas foto 325×388 -->
+<section id={crecimiento.id} class="scroll-mt-24 bg-white pb-16 pt-14 lg:pb-[81px] lg:pt-[66px]" aria-labelledby="crecimiento-heading">
+  <div class="wrap">
+    <MotionReveal client:visible variant="up">
+      <div class="flex flex-col gap-5 lg:flex-row lg:items-start">
+        <h2 id="crecimiento-heading" class="h2-mth max-w-[570px] lg:w-[570px] lg:shrink-0">{crecimiento.headline}</h2>
+        <p class="border-l-[3px] border-mth-teal pl-5 text-[15px] leading-[1.17] lg:ml-[10px] lg:mt-[8px] lg:max-w-[581px] lg:py-[8px] lg:pl-[40px] lg:pr-[40px] lg:text-[16px]">
+          {crecimiento.body}
+        </p>
+      </div>
+    </MotionReveal>
+
+    <MotionScope client:visible variant="up" staggerDelay={0.08} className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-[42px] lg:grid-cols-4">
+      {
+        crecimiento.cards.map((card) => (
+          <article data-motion-item class="relative h-[388px] overflow-hidden rounded-[20px] text-white">
+            <img src={card.image.src} alt={card.image.alt} class="absolute inset-0 h-full w-full object-cover" width="650" height="776" loading="lazy" />
+            <div class="absolute inset-0" style={`background-image: ${card.gradient}`} aria-hidden="true" />
+            <div class="absolute inset-x-0 bottom-0 flex flex-col gap-[10px] px-[18px] pb-6">
+              <h3 class="max-w-[240px] text-[24px] font-semibold leading-[1.17] lg:text-[26px]">{card.title}</h3>
+              <p class="max-w-[295px] text-[15px] leading-[1.17] lg:text-[16px]">{card.body}</p>
+            </div>
+          </article>
+        ))
+      }
+    </MotionScope>
+  </div>
+</section>

@@ -1,0 +1,35 @@
+---
+import { resultados } from "@content/content";
+import MotionReveal from "@components/islands/MotionReveal";
+import MotionScope from "@components/islands/MotionScope";
+---
+
+<!-- Figma 2586:185 + 2375:6078 / 6082 + tarjetas 2375:6257/6265/6273 — banda de foto 424 px y stats superpuestos -->
+<section id={resultados.id} class="scroll-mt-24 bg-mth-gray" aria-labelledby="resultados-heading">
+  <div class="relative isolate overflow-hidden pb-[110px] pt-12 text-white lg:h-[424px] lg:pb-0 lg:pt-[42px]">
+    <img src={resultados.background.src} alt={resultados.background.alt} class="absolute inset-0 -z-10 h-full w-full object-cover" width="1608" height="424" loading="lazy" />
+    <div class="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(0,0,0,0.8)_0%,rgba(11,11,11,0.8)_30.162%,rgba(102,102,102,0.04)_68.868%)] max-lg:bg-black/65" aria-hidden="true"></div>
+    <div class="wrap">
+      <MotionReveal client:visible variant="up">
+        <h2 id="resultados-heading" class="h2-mth max-w-[670px]">{resultados.headline}</h2>
+        <p class="mt-3 max-w-[483px] text-[15px] leading-[1.17] lg:text-[16px]">{resultados.body}</p>
+      </MotionReveal>
+    </div>
+  </div>
+
+  <div class="wrap relative z-10 -mt-[77px]">
+    <MotionScope client:visible variant="up" staggerDelay={0.1} className="grid gap-5 md:grid-cols-3">
+      {
+        resultados.stats.map((stat) => (
+          <article data-motion-item class="flex flex-col justify-center gap-[17px] rounded-[20px] bg-white px-[28px] py-[24px] [filter:drop-shadow(0px_4px_2px_rgba(0,0,0,0.25))] lg:h-[171px]">
+            <div class="flex items-center gap-[24px]">
+              <img src={stat.icon.src} alt="" aria-hidden="true" width={stat.icon.width} height={stat.icon.height} class="h-auto shrink-0" style={`width:${stat.icon.width}px`} />
+              <p class="whitespace-nowrap text-[40px] font-semibold leading-[1.17] text-mth-blue xl:text-[50px]">{stat.value}</p>
+            </div>
+            <p class="text-[16px] font-medium leading-[1.17] text-black lg:text-[18px]">{stat.label}</p>
+          </article>
+        ))
+      }
+    </MotionScope>
+  </div>
+</section>

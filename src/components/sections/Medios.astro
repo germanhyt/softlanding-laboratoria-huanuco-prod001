@@ -1,0 +1,30 @@
+---
+import { medios } from "@content/content";
+import MotionReveal from "@components/islands/MotionReveal";
+import MediosSwiper from "@components/islands/MediosSwiper";
+---
+
+<!-- Figma 2375:6080 / 6081 / 6409 — "Conoce más sobre Laboratoria" + tarjeta de prensa 1360×378 y paginación -->
+<section id={medios.id} class="scroll-mt-24 bg-mth-gray pb-10 pt-14 lg:pb-[45px] lg:pt-[82px]" aria-labelledby="medios-heading">
+  <div class="wrap">
+    <MotionReveal client:visible variant="up">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-0">
+        <h2 id="medios-heading" class="h2-mth max-w-[392px] sm:w-[392px] sm:shrink-0">{medios.headline}</h2>
+        <p class="max-w-[332px] border-l-[3px] border-mth-teal py-1 pl-5 text-[15px] leading-[1.17] sm:ml-[53px] sm:py-[10px] sm:pl-[23px] lg:text-[16px]">
+          {medios.subcopyBefore}<strong class="font-semibold">{medios.subcopyBold}</strong>{medios.subcopyAfter}
+        </p>
+      </div>
+    </MotionReveal>
+
+    <div class="mt-8 lg:mt-[44px]">
+      <MediosSwiper client:visible articles={[...medios.articles]} ctaLabel={medios.ctaLabel} />
+    </div>
+  </div>
+</section>
+
+<style>
+  :global(.medios-swiper-container .swiper-pagination) {
+    margin-top: 2.5rem !important;
+    gap: 5.6px !important;
+  }
+</style>

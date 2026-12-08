@@ -1,0 +1,167 @@
+@import url("https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --brand-yellow: #ffe521;
+    --brand-yellow-soft: #fade4b;
+    --brand-magenta: #ed72ef;
+    --brand-dark: #0f191f;
+    --brand-white: #ffffff;
+    --brand-black: #000000;
+  }
+
+  html {
+    @apply scroll-smooth;
+    scroll-padding-top: 4.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  html,
+  body {
+    @apply max-w-full overflow-x-hidden;
+  }
+
+  body {
+    @apply bg-brand-neutral-white font-sans text-brand-dark antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-magenta;
+  }
+}
+
+@layer components {
+  /* Contenedor del Figma: 1440 px con 40 px de margen lateral */
+  .wrap {
+    @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 xl:px-10;
+  }
+
+  .btn-postular {
+    @apply inline-flex h-[48px] w-[140px] shrink-0 items-center justify-center rounded-[25px] bg-brand-yellow text-[17px] font-semibold text-black transition-colors hover:bg-brand-yellow-soft lg:h-[52px] lg:w-[150px] lg:text-[18px];
+  }
+
+  .h2-mth {
+    @apply text-[28px] font-semibold leading-[1.17] sm:text-[34px] lg:text-[42px];
+  }
+
+  /* Mobile menu */
+  .mobile-nav-panel {
+    pointer-events: none;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition:
+      opacity 0.32s ease,
+      transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+      visibility 0.32s ease;
+  }
+
+  .mobile-nav-panel.is-open {
+    pointer-events: auto;
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+
+  .swiper-pagination {
+    position: relative !important;
+    inset: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: auto !important;
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.625rem !important;
+    margin-top: 1.75rem !important;
+    z-index: 10 !important;
+  }
+
+  .swiper-pagination-bullet {
+    @apply !m-0 h-2.5 w-2.5 shrink-0 rounded-full opacity-100 transition-all duration-300;
+    cursor: pointer;
+  }
+
+  .identificacion-swiper .swiper-pagination-bullet {
+    background-color: #0f191f !important;
+    opacity: 0.35 !important;
+  }
+
+  .identificacion-swiper .swiper-pagination-bullet-active {
+    background-color: #0f191f !important;
+    opacity: 1 !important;
+    width: 1.5rem !important;
+    border-radius: 9999px !important;
+  }
+
+  .medios-swiper-container .swiper-pagination-bullet {
+    background-color: #d9d9d9 !important;
+    opacity: 1 !important;
+    width: 11.8px !important;
+    height: 11.8px !important;
+    transition: opacity 0.2s ease, transform 0.2s ease !important;
+  }
+
+  .medios-swiper-container .swiper-pagination-bullet:hover {
+    opacity: 0.8 !important;
+    transform: scale(1.2);
+  }
+
+  .medios-swiper-container .swiper-pagination-bullet-active {
+    background-color: #2f2f2f !important;
+    opacity: 1 !important;
+  }
+}
+
+@layer utilities {
+  .clip-main-mobile {
+    clip-path: inset(0 0 0 0);
+  }
+
+  @keyframes marquee-right {
+    0% {
+      transform: translateX(-50%);
+    }
+    100% {
+      transform: translateX(0%);
+    }
+  }
+
+  .animate-marquee-right {
+    display: flex;
+    width: max-content;
+    animation: marquee-right 45s linear infinite;
+  }
+}
+
+/* Hide motion targets before hydration so scroll reveals do not flash. */
+html.js [data-motion-item]:not(.is-revealed),
+html.js .motion-reveal:not(.is-revealed) {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-motion-item],
+  html.js .motion-reveal {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,36 @@
+---
+import { requisitos } from "@content/content";
+import MotionReveal from "@components/islands/MotionReveal";
+import MotionScope from "@components/islands/MotionScope";
+---
+
+<!-- Figma 2375:5981 — título centrado, 4 tarjetas 325×334 y franja de flechas inferior -->
+<section id={requisitos.id} class="relative scroll-mt-24 overflow-hidden bg-white pb-[110px] pt-14 lg:pb-[181px] lg:pt-[53px]" aria-labelledby="requisitos-heading">
+  <div class="wrap">
+    <MotionReveal client:visible variant="up">
+      <h2 id="requisitos-heading" class="h2-mth text-center">{requisitos.headline}</h2>
+    </MotionReveal>
+    <MotionScope client:visible variant="up" staggerDelay={0.08} className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-[61px] lg:grid-cols-4">
+      {
+        requisitos.cards.map((card) => (
+          <article data-motion-item class="flex flex-col gap-[17px] rounded-[20px] bg-white px-[28px] pb-7 pt-[27px] [filter:drop-shadow(0px_4px_2px_rgba(0,0,0,0.25))] lg:min-h-[334px]">
+            <img src={card.icon.src} alt="" aria-hidden="true" width={card.icon.width} height={card.icon.height} class="rotate-180" style={`width:${card.icon.width}px;height:${card.icon.height}px`} />
+            <h3 class="max-w-[240px] text-[19px] font-semibold leading-[1.17] lg:text-[20px]">{card.title}</h3>
+            <ul class="list-disc text-[15px] leading-[1.2] lg:text-[16px]">
+              {card.items.map((item) => <li class="ms-6">{item}</li>)}
+            </ul>
+          </article>
+        ))
+      }
+    </MotionScope>
+  </div>
+  <img
+    src={requisitos.arrows.src}
+    alt=""
+    aria-hidden="true"
+    width={requisitos.arrows.width}
+    height={requisitos.arrows.height}
+    class="pointer-events-none absolute bottom-0 left-[-56px] h-[60px] w-auto max-w-none lg:h-[120px]"
+    loading="lazy"
+  />
+</section>

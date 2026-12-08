@@ -1,0 +1,17 @@
+---
+import { faq } from "@content/content";
+import FaqAccordion from "@components/islands/FaqAccordion";
+import MotionReveal from "@components/islands/MotionReveal";
+---
+
+<!-- Figma 2375:6079 + 2375:6084 — Preguntas frecuentes -->
+<section id={faq.id} class="scroll-mt-24 bg-white pb-16 pt-14 lg:pb-[94px] lg:pt-[70px]" aria-labelledby="faq-heading">
+  <div class="wrap">
+    <MotionReveal client:visible variant="up">
+      <h2 id="faq-heading" class="h2-mth text-center">{faq.headline}</h2>
+    </MotionReveal>
+    <div class="mt-8 lg:mt-[47px]">
+      <FaqAccordion client:visible items={[...faq.items]} />
+    </div>
+  </div>
+</section>
