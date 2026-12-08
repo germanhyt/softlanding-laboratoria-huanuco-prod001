@@ -10,13 +10,8 @@ export const siteConfig = {
   framework: "DER 2.0",
   description:
     "Mujeres Tech Huánuco: programa 100% becado de la Cámara de Comercio e Industrias de Huánuco y Laboratoria para que mujeres de Huánuco fortalezcan su confianza, descubran oportunidades y aprendan a usar inteligencia artificial. No necesitas experiencia previa.",
-  /**
-   * TODO(dominio): dominio definitivo pendiente. `.example` es un dominio
-   * reservado que se usa solo como marcador. Cámbialo aquí (canonical, OG,
-   * sitemap y JSON-LD lo toman de esta línea) y en `public/robots.txt` y
-   * `public/llms.txt`.
-   */
-  siteUrl: "https://dominio-pendiente.example",
+  /** Dominio canónico de producción (Vercel). El apex redirige 308 a www. */
+  siteUrl: "https://www.activatucarrera-laboratoria-huanuco.com",
   lang: "es-PE",
   locale: "es_PE",
   language: "es-PE",

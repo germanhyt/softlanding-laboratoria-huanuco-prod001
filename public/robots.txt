@@ -22,5 +22,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-# TODO(dominio): reemplazar por el dominio definitivo
-Sitemap: https://dominio-pendiente.example/sitemap-index.xml
+Sitemap: https://www.activatucarrera-laboratoria-huanuco.com/sitemap-index.xml

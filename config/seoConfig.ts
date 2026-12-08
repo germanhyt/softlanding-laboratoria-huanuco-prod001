@@ -2,7 +2,7 @@ import { siteConfig } from "./site.config";
 
 const title = "Mujeres Tech Huánuco | Programa 100% becado de Laboratoria y la Cámara de Comercio de Huánuco";
 const description = siteConfig.description;
-const ogImagePath = "/assets/og/og-mujeres-tech-huanuco.jpg";
+const ogImagePath = "/og/mujeres-tech-huanuco.jpg";
 const ogImage = `${siteConfig.siteUrl}${ogImagePath}`;
 const shareTitle = "Mujeres Tech Huánuco | Laboratoria + Cámara de Comercio e Industrias de Huánuco";
 const shareDescription =
@@ -48,7 +48,8 @@ export const seoConfig = {
     imagePath: ogImagePath,
     imageWidth: 1200,
     imageHeight: 630,
-    imageAlt: "Mujer de Huánuco aprendiendo con su laptop en el programa Mujeres Tech Huánuco de Laboratoria",
+    imageType: "image/jpeg",
+    imageAlt: "Mujeres Tech Huánuco: mujer de Huánuco aprendiendo con su laptop, con los logos de los aliados del programa",
   },
   twitter: {
     card: "summary_large_image" as const,

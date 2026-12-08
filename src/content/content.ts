@@ -42,7 +42,7 @@ export const hero = {
 
 export const proposito = {
   id: "mercado-laboral",
-  headline: "El mercado laboral está cambiando. Tú también puedes descubrir nuevas oportunidades.",
+  headline: "El mercado laboral está cambiando. Tú también puedes descubrir nuevas oportunidades",
   body: "La tecnología y la inteligencia artificial están transformando la manera en que trabajamos, aprendemos y emprendemos. Y cada vez existen más oportunidades para quienes se animan a desarrollar nuevas habilidades.",
   image: {
     src: "/assets/secciones/mercado/mercado-laboral--desktop.webp",
@@ -96,7 +96,7 @@ export const alianza = {
 
 export const experiencia = {
   id: "experiencia",
-  headline: "Una experiencia para descubrir tu potencial y dar nuevos pasos hacia tu futuro.",
+  headline: "Una experiencia para descubrir tu potencial y dar nuevos pasos hacia tu futuro",
   intro:
     "Durante 6 semanas vivirás una experiencia de aprendizaje práctico y acompañamiento, diseñada para fortalecer tu confianza, explorar oportunidades profesionales y aprender a utilizar herramientas digitales e inteligencia artificial.",
   etapas: [
@@ -124,7 +124,7 @@ export const experiencia = {
 
 export const crecimiento = {
   id: "crecimiento",
-  headline: "Las 6 semanas terminan. Tu crecimiento continúa.",
+  headline: "Las 6 semanas terminan. Tu crecimiento continúa",
   body: "En Mujeres Tech Huánuco no aprenderás sola. Contarás con acompañamiento para resolver dudas, fortalecer tu confianza y reconocer tus avances, mientras compartes experiencias y construyes conexiones con otras mujeres que quieren crecer.",
   cards: [
     {
@@ -156,7 +156,7 @@ export const crecimiento = {
 
 export const conecta = {
   id: "conecta",
-  headline: "Aprende junto a profesionales y conecta con el ecosistema de innovación.",
+  headline: "Aprende junto a profesionales y conecta con el ecosistema de innovación",
   body: "Mujeres Tech Huánuco es una oportunidad para ampliar tus conocimientos y acercarte a personas que pueden inspirarte a descubrir nuevas posibilidades de desarrollo.",
   cards: [
     {
@@ -253,7 +253,7 @@ export const beca = {
 
 export const resultados = {
   id: "resultados",
-  headline: "Una experiencia respaldada por más de 10 años impulsando el talento femenino.",
+  headline: "Una experiencia respaldada por más de 10 años impulsando el talento femenino",
   body: "Mujeres Tech Huánuco cuenta con la experiencia de Laboratoria, una organización que ha acompañado a miles de mujeres en América Latina a desarrollar habilidades y construir nuevas oportunidades.",
   background: {
     src: "/assets/secciones/resultados/experiencia-respaldada.webp",

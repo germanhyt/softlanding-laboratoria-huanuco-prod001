@@ -2,8 +2,7 @@
 
 > Programa 100% becado para mujeres de 18 a 40 años que viven en la región Huánuco (Perú). Impulsado por la Cámara de Comercio e Industrias de Huánuco junto con Laboratoria, en el marco del proyecto DER 2.0. Formación virtual con sesiones en vivo por Zoom y ceremonia de cierre presencial en Huánuco. No se necesita experiencia previa en tecnología ni IA.
 
-<!-- TODO(dominio): reemplazar https://dominio-pendiente.example por el dominio definitivo -->
-Sitio: https://dominio-pendiente.example/
+Sitio: https://www.activatucarrera-laboratoria-huanuco.com/
 Postulación: https://platform.laboratoria.la/apply/b2b-huanuco-ene-2027
 Laboratoria: https://laboratoria.la
 
