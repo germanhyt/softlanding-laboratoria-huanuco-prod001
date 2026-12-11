@@ -23,8 +23,11 @@ export const hero = {
   id: "inicio",
   pill: "100% becado",
   headlineBold: "¡Tu talento tiene mucho por descubrir!",
-  subcopy:
-    "La Cámara de Comercio e Industrias de Huánuco y Laboratoria te invitan a nuestro programa Mujeres Tech Huánuco de 6 semanas para fortalecer tu confianza, descubrir oportunidades y aprender a usar inteligencia artificial. ¡No necesitas experiencia previa!",
+  subcopyBefore:
+    "La Cámara de Comercio e Industrias de Huánuco y Laboratoria te invitan a nuestro programa ",
+  subcopyBold: "Mujeres Tech Huánuco",
+  subcopyAfter:
+    " de 6 semanas para fortalecer tu confianza, descubrir oportunidades y aprender a usar inteligencia artificial. ¡No necesitas experiencia previa!",
   cta: { label: "Postular", href: siteConfig.postularUrl },
   image: {
     src: "/assets/hero/hero-mujeres-tech-huanuco.webp",
