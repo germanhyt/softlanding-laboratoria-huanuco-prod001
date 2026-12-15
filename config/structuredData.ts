@@ -27,7 +27,7 @@ export function buildStructuredData(canonicalUrl: string) {
     logo: absoluteUrl("/assets/logos/laboratoria-negro.svg"),
     sameAs: [siteConfig.links.laboratoria],
     description:
-      "Organización de América Latina en empleabilidad y empoderamiento económico de mujeres. Desde 2014 ha acompañado a más de 10,000 mujeres en 11 países.",
+      "Organización de América Latina en empleabilidad y empoderamiento económico de mujeres. Desde 2014 ha acompañado a más de 14,000 mujeres en 11 países.",
   };
 
   const orgCamara = {

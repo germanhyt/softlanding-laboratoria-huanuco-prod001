@@ -88,7 +88,7 @@ export const alianza = {
     },
     {
       bold: "Laboratoria",
-      text: " es una de las principales organizaciones de América Latina en empleabilidad y empoderamiento económico de mujeres. Desde 2014, ha acompañado a más de 10,000 mujeres en 11 países y conectado talento con más de 1,500 empresas.",
+      text: " es una de las principales organizaciones de América Latina en empleabilidad y empoderamiento económico de mujeres. Desde 2014, ha acompañado a más de 14,000 mujeres en 11 países y conectado talento con más de 1,500 empresas.",
     },
   ],
   image: {
@@ -263,7 +263,7 @@ export const resultados = {
     alt: "Grupo de egresadas de Laboratoria",
   },
   stats: [
-    { value: "+10,000", label: "Mujeres beneficiadas por Laboratoria desde 2014.", icon: { src: "/assets/iconos/stat-mujeres.svg", width: 54, height: 68 } },
+    { value: "+14,000", label: "Mujeres beneficiadas por Laboratoria desde 2014.", icon: { src: "/assets/iconos/stat-mujeres.svg", width: 54, height: 68 } },
     { value: "11 países", label: "Alcanzados por los programas e iniciativas de Laboratoria en América Latina.", icon: { src: "/assets/iconos/stat-paises.svg", width: 76, height: 68 } },
     { value: "95%", label: "De satisfacción con los programas de Laboratoria.", icon: { src: "/assets/iconos/stat-satisfaccion.svg", width: 82, height: 64 } },
   ],
